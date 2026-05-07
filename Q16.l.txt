@@ -1,0 +1,47 @@
+%{
+#include <stdio.h>
+%}
+
+%s q1 q2 q3 q4 DEAD
+
+%%
+
+<INITIAL>a     { BEGIN q1;}
+<INITIAL>b     { BEGIN q3;}
+<INITIAL>\n    { BEGIN INITIAL; printf("Rejected\n"); }
+<INITIAL>.     { BEGIN DEAD; }
+
+<q1>a		{BEGIN q1;}
+<q1>b		{BEGIN q2;}
+<q1>\n    	{BEGIN INITIAL; printf("Rejected\n"); }
+<q1>.		{BEGIN DEAD;}
+
+<q2>b		{BEGIN q2;}
+<q2>a		{BEGIN q1;}
+<q2>\n    	{BEGIN INITIAL; printf("Accepted\n"); }
+<q2>.		{BEGIN DEAD;}
+
+<q3>a		{BEGIN q4;}
+<q3>b		{BEGIN q3;}
+<q3>\n		{BEGIN INITIAL; printf("Rejected\n");}
+<q3>.		{BEGIN DEAD;}
+
+<q4>b		{BEGIN q3;}
+<q4>a		{BEGIN q4;}
+<q4>\n		{BEGIN INITIAL; printf("Accepted\n");}
+<q4>.		{BEGIN DEAD;}
+
+<DEAD>[^\n]    { BEGIN DEAD; }
+<DEAD>\n       { BEGIN INITIAL; printf("Rejected\n"); }
+
+%%
+
+int yywrap() {
+    return 1;
+}
+
+int main() {
+    printf("Enter strings over {a, b} : \n");
+    yylex();
+    return 0;
+}

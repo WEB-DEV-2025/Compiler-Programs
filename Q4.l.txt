@@ -1,0 +1,20 @@
+%{
+#include <stdio.h>
+%}
+
+%%
+[0-9]*		{printf("This is an Integer Number\n");}
+[0-9]*\.[0-9]*	{printf("This is a Floating Point Number\n");}
+[A-Za-z]	{printf(" This is not a Valid Number \n");}
+.		{	}
+\n		{	}
+%%
+
+int yywrap(){
+	return 1;
+}
+
+int main(){
+	printf("Enter any number you want to check : \n");
+	yylex();
+}

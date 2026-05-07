@@ -1,0 +1,36 @@
+%{
+#include <stdio.h>
+%}
+
+%%
+"//".* 				{  }
+"/*"([^*]|\*+[^*/])*"\*+"/" 	{  }
+.                       	{ fprintf(yyout, "%s", yytext); }
+\n                      	{ fprintf(yyout, "%s", yytext); }
+%%
+
+int main() {
+    yyin = fopen("input.c", "r");
+    if (yyin == NULL) {
+        printf("Error: Could not open input.c\n");
+        return 1;
+    }
+
+    yyout = fopen("out.c", "w");
+    if (yyout == NULL) {
+        printf("Error: Could not create out.c\n");
+        return 1;
+    }
+
+    yylex();
+
+    printf("Comments successfully removed. Output saved to 'out.c'.\n");
+
+    fclose(yyin);
+    fclose(yyout);
+    return 0;
+}
+
+int yywrap() {
+    return 1;
+}

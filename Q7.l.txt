@@ -1,0 +1,36 @@
+%{
+#include <stdio.h>
+%}
+
+%%
+[ \t]+      { fprintf(yyout, " "); }
+.           { fprintf(yyout, "%s", yytext); }
+\n          { fprintf(yyout, "%s", yytext); }
+%%
+
+int main() {
+
+    yyin = fopen("Input.txt", "r");
+    if (yyin == NULL) {
+        printf("Error: Could not open Input.txt\n");
+        return 1;
+    }
+
+    yyout = fopen("Output.txt", "w");
+    if (yyout == NULL) {
+        printf("Error: Could not create Output.txt\n");
+        return 1;
+    }
+
+    yylex();
+
+    printf("Processing complete. Check Output.txt for results.\n");
+
+    fclose(yyin);
+    fclose(yyout);
+    return 0;
+}
+
+int yywrap() {
+    return 1;
+}

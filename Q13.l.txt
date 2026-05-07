@@ -1,0 +1,19 @@
+%{
+#include <stdio.h>
+%}
+
+%%
+[a-z0-9.]+@gmail\.com  { printf("%s is a valid email.\n", yytext); }
+.+                     { printf("%s is not a valid email.\n", yytext); }
+\n                     { return 0; }
+%%
+
+int main() {
+    printf("Enter a string: ");
+    yylex();
+    return 0;
+}
+
+int yywrap() {
+    return 1;
+}

@@ -1,0 +1,35 @@
+%{
+#include <stdio.h>
+int chars = 0, words = 0, spaces = 0;
+%}
+
+%%
+[a-zA-Z0-9]+ { words++; chars += yyleng; }
+" "          { spaces++; chars++; }
+\t           { spaces++; chars++; }
+\n           { chars++; }
+.            { chars++; }
+%%
+
+int main() {
+    FILE *fp = fopen("Input.txt", "r");
+    if (fp == NULL) {
+        printf("Error: Could not open Input.txt\n");
+        return 1;
+    }
+
+    yyin = fp;
+    
+    yylex();
+
+    printf("The number of total characters : %d\n", chars);
+    printf("The number of total words : %d\n", words);
+    printf("The number of total white spaces : %d\n", spaces);
+
+    fclose(fp);
+    return 0;
+}
+
+int yywrap() {
+    return 1;
+}

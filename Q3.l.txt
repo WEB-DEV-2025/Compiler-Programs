@@ -1,0 +1,20 @@
+%{
+#include<stdio.h>
+int id=0,num=0,op=0;
+%}
+
+
+%%
+[a-zA-z_][a-zA-z0-9_]*		{printf("This is a valid Identifier\n");}
+^.*							{printf("Invalid Identifier");}
+\n							{ }
+%%
+
+int yywrap(){
+	return 1;
+}
+
+int main(){
+	printf("Enter a string : \n");
+	yylex();
+}
